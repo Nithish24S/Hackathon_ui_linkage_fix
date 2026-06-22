@@ -1,1 +1,217 @@
+# Sprint Whisperer — Phase 1 Judging Narrative
+
+## Message to Judges
+Do not present Sprint Whisperer as a finished product.
+For Round 1, the goal is to show that the team understands the problem deeply, has a credible technical architecture, and is building something that can realistically become a strong final demo.
+
+The key message should be:
+> “These people have a serious architecture and a credible solution. We need to see their final demo.”
+
+---
+
+## Slide 1 — The Problem We Chose
+Why do software projects fail despite having Jira, Excel, and dashboards?
+
+Teams know what is completed, delayed, and blocked — but they still cannot answer:
+- When will we actually finish?
+- Which blocker will hurt us most?
+- Which dependency will cause cascading delays?
+- Which action gives the biggest recovery impact?
+
+Current tools are reporting systems, not prediction systems.
+
+Goal: convert project data into delivery intelligence.
+
+---
+
+## Slide 2 — Our Solution
+### Sprint Whisperer
+AI-powered sprint forecasting and risk intelligence platform.
+
+Inputs:
+- Work items
+- Dependencies
+- Blockers
+- Sprint actuals
+- Team capacity
+
+Outputs:
+- Delivery forecast
+- Risk prediction
+- Critical path
+- Monte Carlo analysis
+- Action recommendations
+
+Core idea:
+Instead of showing project status, we predict future project behavior.
+
+---
+
+## Slide 3 — Our Technical Approach
+We built multiple specialized analysis engines instead of relying on one algorithm.
+
+| Engine | Purpose |
+|---|---|
+| Metrics Engine | Velocity and effort analysis |
+| Dependency Engine | DAG construction |
+| Critical Path Engine | Bottleneck detection |
+| Spillover Engine | Sprint overflow prediction |
+| Forecast Engine | Delivery prediction |
+| Monte Carlo Engine | Probabilistic forecasting |
+| Impact Scoring Engine | Blocker influence |
+| Risk Engine | Multi-dimensional risk scoring |
+| Recommendation Engine | Recovery actions |
+
+Why multiple engines?
+Real projects fail because of interacting factors. One algorithm is not enough.
+
+---
+
+## Slide 4 — How the Calculation Pipeline Works
+Workbook
+↓
+Metrics Engine
+↓
+Dependency Graph
+↓
+Critical Path
+↓
+Spillover Analysis
+↓
+Forecast Engine
+↓
+Monte Carlo
+↓
+Risk Engine
+↓
+Recommendations
+
+This shows judges that the forecasts are not random. They are derived from project structure and historical data.
+
+---
+
+## Slide 5 — Engineering Challenges We Solved
+### Challenge 1: Forecasts were unrealistic
+Solution:
+- Rebuilt the forecast model
+- Added additive delay calculations
+
+Formula:
+Expected Delay = Days Elapsed + Remaining Work - Planned Window
+
+Every delay can be explained.
+
+### Challenge 2: Monte Carlo contradicted the risk engine
+Solution:
+- Blockers now reduce mean velocity
+- Forecast and simulation are aligned
+
+Result: consistent outputs.
+
+### Challenge 3: Spillover prediction used assumptions
+Solution:
+Use actual project effort metrics.
+
+Result: data-driven forecasting.
+
+---
+
+## Slide 6 — Current Results
+Validated on the TIO2 automotive project dataset.
+
+Example outputs:
+- Remaining effort: 722 hrs
+- Spillover penalty: 688 hrs
+- Forecast delay: 157 days
+- Risk score: 55/100
+- Risk level: HIGH
+- On-time probability: 27%
+
+These values are:
+- Explainable
+- Traceable
+- Consistent
+- Derived from project data
+
+---
+
+## Slide 7 — What Makes This Different?
+Existing tools such as Jira, Azure DevOps, Excel, and Power BI mostly show:
+What happened
+
+Sprint Whisperer shows:
+- What will happen
+- What should we do about it
+
+This is the key differentiation.
+
+---
+
+## Slide 8 — Current Progress
+### Backend
+Completed:
+- Workbook parser
+- Validation layer
+- 9 analysis engines
+- Forecasting
+- Risk scoring
+- Monte Carlo
+
+### Frontend
+In progress:
+- Executive dashboard
+- Forecast visualization
+- Recommendations experience
+
+Overall progress:
+~70% complete
+
+---
+
+## Slide 9 — What We Will Deliver in Round 2
+### Interactive Executive Dashboard
+- Forecast visualization
+- Risk intelligence
+- Recommendation simulation
+- Team analytics
+- What-if analysis
+
+### Live demo flow
+- Upload workbook
+- Analyze project
+- Generate recommendations
+- Simulate recovery actions
+- Show results in real time
+
+---
+
+## Slide 10 — Closing
+Every project manager should know:
+- Are we late?
+- Why?
+- How late?
+- What should we do?
+
+Before the sprint review reveals the problem.
+
+### Sprint Whisperer
+From project tracking to project intelligence.
+
+---
+
+## One slide judges will especially like
+### What We Have Built So Far
+Parser ✅
+Validation ✅
+Metrics Engine ✅
+Dependency Engine ✅
+Critical Path ✅
+Spillover ✅
+Forecast ✅
+Monte Carlo ✅
+Risk Engine ✅
+Recommendations ✅
+Frontend Dashboard 🔄
+
+This slide helps judges see visible progress and execution capability.
 

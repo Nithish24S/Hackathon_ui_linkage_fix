@@ -1,0 +1,120 @@
+Sprint Whisperer — Run Instructions
+===============================
+
+Prerequisites
+-------------
+- Linux / macOS (dev container available)
+- Python 3.10+ (3.12 tested here)
+- Node.js 18+ and npm
+- Git
+
+Repository layout (relevant paths)
+- Backend: demo_ready/step_6/backend
+- Frontend: demo_ready/step_6/frontend
+- Reference workbook: reference/TIO2_Sprint_Intelligence_VALIDATED.xlsx
+
+Quick start — Backend
+----------------------
+1. Create and activate a virtual environment
+
+   python -m venv .venv
+   source .venv/bin/activate
+
+2. Install Python dependencies
+
+   cd demo_ready/step_6/backend
+   pip install -r requirements.txt
+
+3. Run tests to verify the codebase
+
+   python -m pytest -q
+
+4. Start the API (development)
+
+   # from backend folder
+   python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+5. Health check
+
+   curl http://localhost:8000/api/health
+
+Validation scripts (optional but recommended)
+
+- Run the TIO2 calibration script
+  python test_tio2_calibration.py
+
+- Explainability validation
+  python validate_explainability.py
+
+- API vs Engine reconciliation
+  python scripts/validate_api_vs_engine.py
+
+Quick start — Frontend
+----------------------
+1. Install node packages
+
+   cd demo_ready/step_6/frontend
+   npm install
+
+2. Run the dev server
+
+   npm run dev
+
+3. Open the UI in a browser
+
+   http://localhost:5173
+
+Notes about frontend build issues
+- If you see an esbuild permission error, try cleaning and reinstalling:
+
+  rm -rf node_modules package-lock.json
+  npm install
+
+- Sometimes setting executable bits fixes runtime permission errors:
+
+  chmod +x node_modules/.bin/* || true
+  chmod +x node_modules/esbuild/bin/* || true
+
+API endpoints (examples)
+- Health: GET /api/health
+- Upload workbook: POST /api/upload (multipart/form-data, field `file`)
+- Forecast: POST /api/forecast (JSON body = `ProjectState`)
+- Export results: GET /api/export?session_id=<session-id>
+
+Demo workbook
+---------------
+The repository includes a validated demo workbook used by the validation scripts:
+reference/TIO2_Sprint_Intelligence_VALIDATED.xlsx
+
+Configuration
+-------------
+- Configuration is in `demo_ready/step_6/backend/app/core/config.py` and can be overridden
+  using a `.env` file in the backend folder. Key settings include:
+  - `demo_workbook_path` — path used by demo scripts
+  - Monte Carlo, spillover and forecast tuning parameters
+
+Troubleshooting
+---------------
+- Uvicorn import/include_router errors: ensure `app.api.routes.export` exposes `router` (not `routes`).
+- Missing workbook errors: confirm `reference/TIO2_Sprint_Intelligence_VALIDATED.xlsx` exists and update
+  `demo_workbook_path` or the WORKBOOK constant in scripts if your workspace layout differs.
+- If the frontend fails to start due to `esbuild` EACCES, reinstall node modules as shown above.
+
+Running in production (suggestion)
+---------------------------------
+- Use a process manager (systemd, supervisor) or containerize the app.
+- Run Uvicorn with multiple workers behind a reverse proxy:
+
+  uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4
+
+Minimal verification checklist
+-----------------------------
+1. Backend tests: `python -m pytest -q` → all tests pass
+2. Backend health: `curl http://localhost:8000/api/health` → success
+3. Frontend dev server: `npm run dev` → open http://localhost:5173
+4. Upload a workbook via the UI; confirm analysis and export work
+
+Support
+-------
+If you need additional automation (docker-compose, production setup, CI), tell me which
+environment you prefer and I will scaffold the files and run them.
